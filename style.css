@@ -1,0 +1,374 @@
+:root {
+    --bg-color: #000000;
+    --text-color: #ffffff;
+    --accent-color: #3b82f6;
+    /* Blue for highlights */
+    --panel-bg: rgba(26, 26, 26, 0.85);
+    --panel-border: rgba(255, 255, 255, 0.1);
+    --input-bg: rgba(255, 255, 255, 0.05);
+    --input-focus: rgba(255, 255, 255, 0.15);
+    --transition-speed: 0.3s;
+    --font-main: 'Inter', sans-serif;
+    --font-heading: 'Outfit', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    overflow: hidden;
+    /* Prevent scrolling since it's a kiosk-style app */
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#app-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* --- Marquee Display --- */
+
+#marquee-container {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    pointer-events: none;
+    /* Let clicks pass through to controls if needed */
+}
+
+#marquee-content {
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    will-change: transform;
+}
+
+.running-text {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 15vh;
+    /* Default responsive size */
+    letter-spacing: -0.02em;
+    padding-right: 0.15em;
+    padding-bottom: 0.15em;
+    /* Gap for vertical loops */
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* Multi-line Mode Styles */
+.marquee-content-multi {
+    white-space: normal !important;
+    text-align: center;
+}
+
+.marquee-content-multi .running-text {
+    white-space: normal !important;
+    padding-right: 0;
+}
+
+/* Seamless Horizontal Loop */
+.marquee-horizontal #marquee-content {
+    animation: scroll-h linear infinite;
+    display: flex;
+    flex-direction: row;
+    width: max-content;
+}
+
+@keyframes scroll-h {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(var(--scroll-distance, -50%));
+    }
+}
+
+/* Seamless Vertical Loop - FIXED */
+.marquee-vertical #marquee-content {
+    animation: scroll-v linear infinite;
+    display: flex;
+    flex-direction: column;
+    height: max-content;
+    align-items: center;
+}
+
+.marquee-vertical .running-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+}
+
+@keyframes scroll-v {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(var(--scroll-distance, -50%));
+    }
+}
+
+/* --- RGB Animation --- */
+.rgb-text {
+    background: linear-gradient(90deg,
+            #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rgb-anim 5s linear infinite !important;
+}
+
+@keyframes rgb-anim {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* --- Glassmorphic Controls Panel --- */
+
+#controls-panel {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 480px;
+    padding: 32px;
+    border-radius: 24px;
+    background: var(--panel-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--panel-border);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), opacity var(--transition-speed);
+}
+
+#controls-panel.hidden {
+    transform: translateY(100vh);
+    opacity: 0;
+    pointer-events: none;
+}
+
+header h1 {
+    font-family: var(--font-heading);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+header p {
+    font-size: 14px;
+    opacity: 0.6;
+}
+
+.control-group,
+.control-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.control-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.8;
+}
+
+input[type="text"] {
+    background: var(--input-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: var(--transition-speed);
+}
+
+input[type="text"]:focus {
+    background: var(--input-focus);
+    border-color: var(--accent-color);
+}
+
+/* Range Inputs */
+input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    background: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    background: var(--input-bg);
+    border-radius: 3px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    height: 18px;
+    width: 18px;
+    border-radius: 50%;
+    background: white;
+    cursor: pointer;
+    -webkit-appearance: none;
+    margin-top: -6px;
+}
+
+/* Color Options */
+.color-options {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.color-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    background: white;
+    transition: var(--transition-speed);
+}
+
+.color-btn.active {
+    border-color: var(--accent-color);
+    transform: scale(1.1);
+}
+
+.rgb-effect {
+    background: linear-gradient(45deg, #f00, #ff0, #0f0, #0ff, #00f, #f0f);
+}
+
+#color-picker {
+    -webkit-appearance: none;
+    appearance: none;
+    padding: 0;
+    border: none;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+}
+
+#color-picker::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+#color-picker::-webkit-color-swatch {
+    border: 2px solid transparent;
+    border-radius: 50%;
+}
+
+/* Toggle Group (H/V) */
+.toggle-group {
+    display: flex;
+    background: var(--input-bg);
+    border-radius: 12px;
+    padding: 4px;
+}
+
+.toggle-btn {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: var(--transition-speed);
+}
+
+.toggle-btn.active {
+    background: var(--accent-color);
+}
+
+.primary-btn {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: none;
+    background: var(--accent-color);
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: var(--transition-speed);
+}
+
+.primary-btn:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+/* Custom Hints */
+#keyboard-hint {
+    position: absolute;
+    bottom: 24px;
+    font-size: 12px;
+    opacity: 0.4;
+    transition: opacity 0.3s;
+}
+
+#keyboard-hint.hidden {
+    opacity: 0;
+}
+
+/* Swipe Trigger Area */
+#swipe-trigger {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100px;
+    /* Detect swipes or scrolls starting from bottom half */
+    z-index: 5;
+    background: transparent;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+    #controls-panel {
+        width: 95%;
+        padding: 24px;
+    }
+}

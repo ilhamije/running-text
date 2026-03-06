@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Running Text App</title>
+    <meta name="description"
+        content="A premium running text application with customizable colors, speed, and orientation.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&family=Inter:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="dark-theme">
+    <main id="app-container">
+        <!-- Display area for the running text -->
+        <div id="marquee-container" class="marquee-horizontal">
+            <div id="marquee-content">
+                <span class="running-text">YOUR TEXT HERE</span>
+                <span class="running-text">YOUR TEXT HERE</span>
+            </div>
+        </div>
+
+        <!-- Trigger area for showing controls (invisible bottom zone) -->
+        <div id="swipe-trigger"></div>
+
+        <!-- Controls UI -->
+        <section id="controls-panel" class="glass-morphism">
+            <header>
+                <h1>Running Text</h1>
+                <p>Customize your marquee</p>
+            </header>
+
+            <div class="control-group">
+                <label for="text-input">Text</label>
+                <input type="text" id="text-input" placeholder="Type something..." value="YOUR TEXT HERE">
+            </div>
+
+            <div class="control-grid">
+                <div class="control-item">
+                    <label for="speed-range">Speed</label>
+                    <input type="range" id="speed-range" min="1" max="50" value="15">
+                </div>
+                <div class="control-item">
+                    <label>Text Size</label>
+                    <div class="toggle-group" id="size-toggle-group">
+                        <button class="toggle-btn" data-size="small">Smaller</button>
+                        <button class="toggle-btn active" data-size="standard">Standard</button>
+                        <button class="toggle-btn" data-size="large">Large</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="control-grid">
+                <div class="control-item">
+                    <label>Line Type</label>
+                    <div class="toggle-group" id="line-toggle-group">
+                        <button class="toggle-btn active" data-line="single">Single</button>
+                        <button class="toggle-btn" data-line="multi">Multiple</button>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label>Text Color</label>
+                    <div class="color-options">
+                        <button id="color-white" class="color-btn active" title="White"></button>
+                        <button id="color-rgb" class="color-btn rgb-effect" title="RGB Rainbow"></button>
+                        <input type="color" id="color-picker" value="#ffffff" title="Custom color">
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label>Orientation</label>
+                    <div class="toggle-group">
+                        <button id="orientation-h" class="toggle-btn active" title="Horizontal">H</button>
+                        <button id="orientation-v" class="toggle-btn" title="Vertical">V</button>
+                    </div>
+                </div>
+                <div class="control-item">
+                    <label>Screen Rotation</label>
+                    <div class="toggle-group">
+                        <button id="rotate-0" class="toggle-btn active" title="0° Rotation">0°</button>
+                        <button id="rotate-90" class="toggle-btn" title="90° Rotation">90°</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="fullscreen-btn" class="primary-btn">Full Screen (Hide)</button>
+            </div>
+        </section>
+
+        <!-- Tooltip or instructional info -->
+        <div id="keyboard-hint">Press <strong>Space</strong> to hide controls</div>
+    </main>
+    <script src="script.js"></script>
+</body>
+
+</html>
